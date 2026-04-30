@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "PHP AI Dev Tool"
+version = "1.0.0"
+id = "artifacts/php-ai-dev"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 19501
+
+[services.development]
+run = "pnpm --filter @workspace/php-ai-dev run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/php-ai-dev", "run", "build" ]
+publicDir = "artifacts/php-ai-dev/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "19501"
+BASE_PATH = "/"
